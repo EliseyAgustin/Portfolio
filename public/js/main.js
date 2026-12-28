@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Idioma: aplica las traducciones fijas antes de renderizar el contenido dinámico
   setupLangToggle();
 
-  renderStats();
   renderAbout();
   renderExperience();
   renderProjects();
@@ -18,5 +17,4 @@ document.addEventListener('DOMContentLoaded', () => {
   setupEmailCopy();
 
   observeReveals();
-  setupScramble();
 });

@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agustín Elisey | Data Analyst & QA Engineer</title>
-    <meta name="description" content="Agustín Elisey, Data Analyst y QA Engineer. SQL, Snowflake, Python y automatización: datos confiables y software que no falla.">
+    <title>Agustín Elisey | Data Analyst y desarrollador full stack</title>
+    <meta name="description" content="Data Analyst y desarrollador full stack de Buenos Aires. SQL, Snowflake, React, Node.js y PostgreSQL. Cofundador de Atenea Tech.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Agustín Elisey | Data Analyst y desarrollador full stack">
+    <meta property="og:description" content="SQL, Snowflake, React, Node.js y PostgreSQL. Cofundador de Atenea Tech.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <script>
         // Tema guardado antes del primer render (por defecto oscuro) + marca de JS activo
@@ -17,177 +20,151 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/main.css">
 </head>
 <body>
-    <a href="#main" class="skip">Saltar al contenido</a>
+    <a href="#main" class="skip" data-i18n="skip">Saltar al contenido</a>
 
-    <nav class="nav" aria-label="Principal">
-        <a href="#hero" class="brand" aria-label="Agustín Elisey">AE<i></i></a>
+    <nav class="nav wrap" aria-label="Principal">
+        <a href="#hero" class="brand">Agustín Elisey</a>
         <div class="nav-links">
-            <a href="#about" data-i18n="nav.about">Sobre mí</a>
-            <a href="#experience" data-i18n="nav.experience">Experiencia</a>
             <a href="#projects" data-i18n="nav.projects">Proyectos</a>
-            <a href="#skills" data-i18n="nav.skills">Skills</a>
+            <a href="#experience" data-i18n="nav.experience">Experiencia</a>
+            <a href="#about" data-i18n="nav.about">Sobre mí</a>
+            <a href="#skills" data-i18n="nav.skills">Habilidades</a>
             <a href="#contact" data-i18n="nav.contact">Contacto</a>
         </div>
         <div class="nav-tools">
-            <a href="https://www.linkedin.com/in/agustin-elisey" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn">in</a>
-            <a href="https://github.com/EliseyAgustin" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="mailto:agustinelisey22@gmail.com" class="icon-btn email-copy-btn" data-email="agustinelisey22@gmail.com" aria-label="Email">@</a>
             <button id="themeToggle" type="button" class="icon-btn" data-i18n-aria="aria.themeToggle" aria-label="Cambiar tema claro/oscuro">
                 <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
                 <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
-            <button id="langToggle" type="button" class="icon-btn" data-i18n-aria="aria.langToggle" aria-label="Cambiar idioma"><span id="langToggleLabel">EN</span></button>
+            <button id="langToggle" type="button" class="icon-btn" data-i18n-aria="aria.langToggle" aria-label="Switch to English"><span id="langToggleLabel">EN</span></button>
         </div>
     </nav>
 
     <main id="main">
-        <!-- Hero -->
+        <!-- Portada: el nombre entra repetido y queda uno solo, como en la demo -->
         <header id="hero" class="hero wrap">
-            <h1 class="display" aria-label="Agustín Elisey">
-                <span id="heroLine1" data-scramble data-i18n="hero.line1">Agustín</span>
-                <span><span id="heroLine2" data-scramble data-i18n="hero.line2">Elisey</span><i class="cursor" aria-hidden="true"></i></span>
-            </h1>
+            <div class="name">
+                <span class="ghost" aria-hidden="true">Agustín Elisey</span>
+                <span class="ghost" aria-hidden="true">Agustín Elisey</span>
+                <h1>Agustín Elisey</h1>
+            </div>
             <div class="hero-foot">
-                <p class="lead" data-i18n="hero.sub">Data Analyst &amp; QA Engineer. Con SQL, Snowflake y Python hago que los datos sean confiables y que el software no falle.</p>
-                <div class="hero-actions">
-                    <a href="./documents/CV_Agustin_Elisey.pdf" download class="btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-                        <span data-i18n="hero.downloadCv">Descargar CV</span>
-                    </a>
-                    <a href="#contact" class="btn btn-ghost" data-i18n="hero.contact">Hablemos</a>
+                <p class="h2" data-i18n="hero.role">Data Analyst y Full Stack</p>
+                <div>
+                    <p class="lead" data-i18n="hero.sub">Trabajé validando datos de e-commerce con SQL y Snowflake. Hoy desarrollo productos SaaS en Atenea Tech, que cofundé.</p>
+                    <div class="actions">
+                        <a href="/documents/CV_Agustin_Elisey.pdf" download class="btn" data-i18n="hero.downloadCv">Descargar CV</a>
+                        <a href="https://www.linkedin.com/in/agustin-elisey" target="_blank" rel="noopener" class="link">LinkedIn</a>
+                        <a href="https://github.com/EliseyAgustin" target="_blank" rel="noopener" class="link">GitHub</a>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <!-- Resultados -->
-        <section id="stats" class="field pad wrap">
-            <h2 class="h2 rv" data-i18n="sections.stats">Resultados que se miden</h2>
-            <div id="statsContainer" class="stats-grid"></div>
+        <section id="projects" class="pad wrap">
+            <h2 class="h2 rv" data-i18n="sections.projects">Software que diseñé y construí</h2>
+            <div id="projectsContainer" class="projects"></div>
         </section>
 
-        <!-- Demo: detección de duplicados -->
-        <section id="demo" class="pad wrap">
-            <h2 class="h2 rv" data-i18n="sections.demo">Así limpio 6.000 registros</h2>
-            <div class="demo-grid">
+        <section id="demo" class="step pad wrap">
+            <div class="split">
                 <div class="rv">
-                    <p class="lead dim" data-i18n="demo.intro">Una tabla con duplicados, tal como llegan. Ejecutá la consulta y mirá qué queda.</p>
-                    <pre class="code" tabindex="0"><code><b>DELETE FROM</b> productos
-<b>WHERE</b> id <b>IN</b> (
-  <b>SELECT</b> id <b>FROM</b> (
-    <b>SELECT</b> id,
-      <b>ROW_NUMBER</b>() <b>OVER</b> (
-        <b>PARTITION BY</b> sku
-        <b>ORDER BY</b> updated_at <b>DESC</b>
-      ) <b>AS</b> rn
-    <b>FROM</b> productos
-  ) <b>WHERE</b> rn &gt; 1
-);</code></pre>
-                    <div class="demo-controls">
-                        <button type="button" id="demoRun" class="btn" data-i18n="demo.run">Ejecutar consulta</button>
-                        <button type="button" id="demoReset" class="btn btn-ghost" data-i18n="demo.reset" hidden>Volver a empezar</button>
+                    <h2 class="h2" data-i18n="sections.demo">Una fila por producto</h2>
+                    <p class="lead demo-intro" data-i18n="demo.intro"></p>
+                    <div class="engines" role="group" data-i18n-aria="demo.engine" aria-label="Motor de base de datos">
+                        <button type="button" data-engine="snowflake" aria-pressed="true">Snowflake</button>
+                        <button type="button" data-engine="postgres" aria-pressed="false">PostgreSQL</button>
                     </div>
-                    <div class="demo-count">
-                        <div><strong id="demoTotal">0</strong><span data-i18n="demo.before">registros</span></div>
-                        <div><strong id="demoUnique">0</strong><span data-i18n="demo.after">únicos</span></div>
-                        <div><strong id="demoRemoved" class="accent">0</strong><span data-i18n="demo.removed">duplicados eliminados</span></div>
+                    <pre class="code" tabindex="0"><code id="demoCode"></code></pre>
+                    <div class="actions">
+                        <button type="button" id="demoRun" class="btn">Ejecutar consulta</button>
+                        <button type="button" id="demoReset" class="btn" data-i18n="demo.reset" hidden>Volver a empezar</button>
                     </div>
                     <p class="demo-done" id="demoDone" aria-live="polite"></p>
                 </div>
-                <div class="rv" style="--d:2">
-                    <table class="dtable" id="demoTable">
-                        <thead><tr><th data-i18n="demo.colSku">sku</th><th data-i18n="demo.colName">producto</th><th data-i18n="demo.colStatus">estado</th></tr></thead>
+                <div class="demo-data rv">
+                    <dl class="counts">
+                        <div><dt data-i18n="demo.before">filas leídas</dt><dd id="demoTotal"></dd></div>
+                        <div><dt data-i18n="demo.after">filas únicas</dt><dd id="demoUnique"></dd></div>
+                        <div><dt data-i18n="demo.removed">duplicados afuera</dt><dd id="demoRemoved"></dd></div>
+                    </dl>
+                    <table class="dtable">
+                        <thead><tr><th scope="col">sku</th><th scope="col" data-i18n="demo.colName">producto</th><th scope="col">updated_at</th><th scope="col">rn</th></tr></thead>
                         <tbody id="demoBody"></tbody>
                     </table>
+                    <p class="small dim" data-i18n="demo.sample"></p>
                 </div>
             </div>
         </section>
 
-        <!-- Sobre mí -->
-        <section id="about" class="step pad wrap">
-            <h2 class="h2 rv" data-i18n="sections.about">Sobre mí</h2>
-            <div class="about-grid">
-                <div id="aboutContent" class="about-text rv"></div>
-                <div class="about-side rv" style="--d:2">
-                    <h3 data-i18n="sections.languages">Idiomas</h3>
-                    <ul id="languagesContainer"></ul>
-                    <h3 data-i18n="sections.softSkills">Habilidades blandas</h3>
-                    <ul id="softSkillsContainer" class="chips"></ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experiencia -->
         <section id="experience" class="pad wrap">
-            <h2 class="h2 rv" data-i18n="sections.experience">Experiencia</h2>
+            <h2 class="h2 rv" data-i18n="sections.experience">Dónde trabajé</h2>
             <div id="experienceContainer"></div>
         </section>
 
-        <!-- Proyectos -->
-        <section id="projects" class="step pad wrap">
-            <h2 class="h2 projects-head rv" data-i18n="sections.projects">Proyectos</h2>
-            <div id="projectsContainer"></div>
+        <section id="about" class="field pad wrap">
+            <div class="split">
+                <h2 class="h2 rv" data-i18n="sections.about">Sobre mí</h2>
+                <div id="aboutContent" class="about-text rv"></div>
+            </div>
         </section>
 
-        <!-- Skills -->
         <section id="skills" class="pad wrap">
-            <h2 class="h2 rv" data-i18n="sections.skills">Habilidades</h2>
-            <div id="skillsContainer" class="skills-grid"></div>
+            <h2 class="h2 rv" data-i18n="sections.skills">Con qué trabajo</h2>
+            <div id="skillsContainer" class="skills"></div>
         </section>
 
-        <!-- Formación y certificaciones -->
         <section id="education" class="step pad wrap">
-            <div class="edu-grid" style="margin-top:0">
-                <div class="edu-col">
-                    <h2 class="h2" style="font-size:clamp(2.2rem,5vw,5rem);margin-bottom:32px" data-i18n="sections.education">Formación</h2>
-                    <div id="educationContainer"></div>
+            <div class="split">
+                <div>
+                    <h2 class="h2 rv" data-i18n="sections.education">Formación</h2>
+                    <ul id="educationContainer" class="entries"></ul>
                 </div>
-                <div class="edu-col" style="--d:2" id="certifications">
-                    <h2 class="h2" style="font-size:clamp(2.2rem,5vw,5rem);margin-bottom:32px" data-i18n="sections.certifications">Certificaciones</h2>
-                    <ul id="certificationsContainer" class="cert-list"></ul>
+                <div id="certifications">
+                    <h2 class="h2 rv" data-i18n="sections.certifications">Certificaciones</h2>
+                    <ul id="certificationsContainer" class="entries"></ul>
                 </div>
             </div>
         </section>
 
-        <!-- Asistente -->
         <section id="ai-assistant" class="pad wrap">
-            <h2 class="h2" data-i18n="sections.assistant">Preguntale a mi asistente</h2>
-            <div class="ai-grid">
-                <p class="lead dim" data-i18n="ai.sub">Respondo sobre su experiencia, formación, proyectos y skills.</p>
-                <div class="term" style="--d:2">
-                    <div class="term-bar"><span>&gt;_</span><span data-i18n="ai.title">Asistente Virtual</span></div>
-                    <div class="term-log" id="aiChat" aria-live="polite"></div>
-                    <form class="term-form" id="aiForm">
-                        <input type="text" id="aiInput" data-i18n-placeholder="ai.placeholder" data-i18n-aria="ai.placeholder" placeholder="Escribí tu consulta..." aria-label="Escribí tu consulta..." autocomplete="off" maxlength="500">
-                        <button type="submit" data-i18n="ai.send">Enviar</button>
+            <div class="split">
+                <div class="rv">
+                    <h2 class="h2" data-i18n="sections.assistant">Preguntale a mi asistente</h2>
+                    <p class="lead demo-intro" data-i18n="ai.sub"></p>
+                </div>
+                <div class="chat rv">
+                    <div class="chat-log" id="aiChat" aria-live="polite" tabindex="0" data-i18n-aria="ai.title" aria-label="Asistente"></div>
+                    <form class="chat-form" id="aiForm">
+                        <input type="text" id="aiInput" data-i18n-placeholder="ai.placeholder" data-i18n-aria="ai.placeholder" placeholder="Escribí tu pregunta" aria-label="Escribí tu pregunta" autocomplete="off" maxlength="500">
+                        <button type="submit" class="btn" data-i18n="ai.send">Enviar</button>
                     </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Contacto -->
     <footer id="contact" class="field contact wrap">
-        <h2 class="h2" data-i18n="sections.contact">Si tus datos importan, hablemos.</h2>
-        <a href="mailto:agustinelisey22@gmail.com" class="contact-mail email-copy-btn" data-email="agustinelisey22@gmail.com" style="--d:2">agustinelisey22@gmail.com</a>
-        <div class="contact-links" style="--d:3">
-            <a href="https://www.linkedin.com/in/agustin-elisey" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/EliseyAgustin" target="_blank" rel="noopener">GitHub</a>
+        <h2 class="h2" data-i18n="sections.contact">¿Trabajamos juntos?</h2>
+        <a href="mailto:agustinelisey22@gmail.com" class="contact-mail h3 email-copy-btn" data-email="agustinelisey22@gmail.com">agustinelisey22@gmail.com</a>
+        <div class="actions">
+            <a href="/documents/CV_Agustin_Elisey.pdf" download class="btn" data-i18n="hero.downloadCv">Descargar CV</a>
+            <a href="https://www.linkedin.com/in/agustin-elisey" target="_blank" rel="noopener" class="link">LinkedIn</a>
+            <a href="https://github.com/EliseyAgustin" target="_blank" rel="noopener" class="link">GitHub</a>
         </div>
-        <div class="bigname display" aria-hidden="true">Agustín Elisey</div>
-        <div class="foot-note">
-            <span data-i18n="footer.location">Buenos Aires, Argentina</span>
-            <span data-i18n="footer.copyright">© 2026 Agustín Elisey. Todos los derechos reservados.</span>
+        <div class="bigname" aria-hidden="true">Agustín Elisey</div>
+        <div class="foot-note small">
+            <span data-i18n="footer.location">Ituzaingó, Buenos Aires, Argentina</span>
+            <span data-i18n="footer.copyright">© 2026 Agustín Elisey</span>
         </div>
     </footer>
 
     <!-- Modal de galería de proyectos -->
-    <div id="projectModal" class="modal" role="dialog" aria-modal="true">
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
         <div id="projectModalDialog" class="modal-dialog">
             <button id="projectModalClose" type="button" class="modal-btn" data-i18n-aria="aria.modalClose" aria-label="Cerrar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>

@@ -1,393 +1,309 @@
-// Datos del portafolio — fuente única, consumida por el frontend (script clásico)
+// Datos del portafolio: fuente única, consumida por el frontend (script clásico)
 // y por server.js (vía require) para mantener al asistente IA sincronizado.
 // Contenido basado en el CV (public/documents/CV_Agustin_Elisey.pdf).
 //
 // PORTFOLIO_DATA tiene una versión por idioma (es/en) con la misma forma.
-// Los nombres propios (empresas, instituciones, nombres de proyectos, stack
-// tecnológico, títulos oficiales de certificación) se mantienen iguales en
-// ambos idiomas a propósito.
+// Los nombres propios (empresas, proyectos, stack, títulos oficiales de
+// certificación) se mantienen iguales en ambos idiomas a propósito.
+
+const PROJECT_IMAGES = {
+  arca: [
+    "/images/projects/facturacion-arca-2.png",
+    "/images/projects/facturacion-arca-1.png",
+    "/images/projects/facturacion-arca-3.png"
+  ],
+  stock: [
+    "/images/projects/stock-system-obras-4.png",
+    "/images/projects/stock-system-obras-2.png",
+    "/images/projects/stock-system-obras-1.png",
+    "/images/projects/stock-system-obras-3.png"
+  ],
+  eat: [
+    "/images/projects/atenea-eat-2.png",
+    "/images/projects/atenea-eat-1.png",
+    "/images/projects/atenea-eat-3.png",
+    "/images/projects/atenea-eat-4.png",
+    "/images/projects/atenea-eat-5.png"
+  ],
+  habitos: [
+    "/images/projects/buenos-habitos-3.png",
+    "/images/projects/buenos-habitos-1.png",
+    "/images/projects/buenos-habitos-2.png"
+  ]
+};
+
+const CERT_URLS = {
+  networks: "https://coursera.org/share/ddb35e962997944b6eaf17c90b40c80c",
+  risks: "https://coursera.org/share/61f6c01ea12b8b4fc5b9591fd3b480d0",
+  foundations: "https://coursera.org/share/05b6c06ff9415ee1a18f59ef96255317",
+  python: "https://www.credly.com/badges/7af9d123-2402-43e3-9e69-8f819d569342/linked_in_profile"
+};
 
 const PORTFOLIO_DATA = {
   es: {
     name: "Agustín Elisey",
-    title: "Data Analyst & QA Engineer | SQL, Snowflake & Automatización",
-    location: "Buenos Aires, Argentina",
+    title: "Data Analyst y desarrollador full stack",
+    location: "Ituzaingó, Buenos Aires",
     email: "agustinelisey22@gmail.com",
-    about: `Data Analyst y QA Engineer con más de 2 años de experiencia en SQL, Snowflake, automatización de procesos y aseguramiento de calidad en entornos de e-commerce. Especializado en el diseño de consultas SQL/Snowflake, automatización de flujos de trabajo con Python y validación de integridad de datos.
+    about: `Llevo más de 2 años entre los datos y el software. Empecé cargando y corrigiendo catálogos de e-commerce.
 
-Resultados comprobados: 60% de mejora en eficiencia operativa al automatizar la detección de duplicados sobre +6.000 registros mensuales (de 2 días a 12 horas), y 70% menos errores de datos gracias a controles de calidad sistemáticos. Formación en Tecnologías Web e Informática (Universidad Nacional del Oeste), certificaciones en Ciberseguridad (Google) y QA Testing (Selenium, Cypress), y experiencia aplicando Inteligencia Artificial (Claude, Anthropic) para optimizar flujos de trabajo técnicos. Además, desarrollador FullStack en proyectos propios.`,
+Hoy también construyo los sistemas donde nacen esos datos: interfaz, backend y despliegue. Uso Claude Code para avanzar más rápido.
 
-    stats: [
-      { value: 60, suffix: "%", label: "más de eficiencia operativa al automatizar la detección de duplicados" },
-      { value: 70, suffix: "%", label: "menos errores de datos con controles de calidad sistemáticos" },
-      { value: 6000, prefix: "+", label: "registros mensuales: de 2 días a 12 horas de procesamiento" },
-      { value: 11, suffix: "", label: "personas en el equipo internacional con el que trabajé" }
-    ],
+Estoy terminando la Tecnicatura en Tecnologías Web y en 2027 empiezo la Licenciatura en Ciberseguridad.`,
 
     experience: [
       {
         company: "Atenea Tech",
-        role: "Cofundador & Desarrollador FullStack",
-        type: "Jornada completa",
-        period: "Mar. 2026 - Presente",
-        location: "Remoto",
+        role: "Cofundador y desarrollador full stack",
+        period: "Marzo 2026 – hoy",
         bullets: [
-          "Cofundé Atenea Tech y lideré el desarrollo frontend (React, Tailwind CSS) y backend (Node.js, Express, PostgreSQL) de una suite de productos SaaS: gestión de stock para obras, facturación electrónica con ARCA, gestión de cafeterías y una academia online.",
-          "Definí procesos de control de calidad y validación de datos entre los distintos módulos del ecosistema, y usé Git/GitHub y Docker para versionado y despliegue."
+          "Cofundé un emprendimiento con varios productos SaaS: facturación electrónica, stock para obras, gestión gastronómica y una academia online para barberías.",
+          "Desarrollo el frontend con React, TypeScript y Tailwind CSS, y el backend con Node.js, Express, PostgreSQL y Prisma.",
+          "Despliego en un VPS Linux con Nginx y PM2, y versiono con GitHub Actions y Docker."
         ],
-        skills: ["React", "Node.js", "PostgreSQL", "Docker", "Git"]
+        skills: ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker"]
       },
       {
         company: "Shalion",
-        role: "Data Analyst",
-        type: "Jornada parcial",
-        period: "May. 2024 - Feb. 2026",
-        location: "Buenos Aires · Híbrido",
+        role: "Data Entry Analyst",
+        period: "Mayo 2024 – febrero 2026",
         bullets: [
-          "Automaticé la detección y eliminación de productos y registros duplicados sobre ~6.000 registros mensuales, reduciendo el tiempo de procesamiento de 2 días a 12 horas (aprovechando el ciclo de refresco de 1 hora del sistema) e incrementando la eficiencia operativa en un 60%.",
-          "Diseñé y optimicé consultas SQL y Snowflake para corregir errores de codificación y eliminar datos redundantes, reduciendo el margen de error en un 70% y elevando la integridad de la información.",
-          "Implementé controles de validación y calidad de datos (data quality checks) sobre flujos de e-commerce, garantizando información confiable para la toma de decisiones y la experiencia del cliente.",
-          "Gestioné y prioricé tareas en ClickUp bajo metodologías ágiles, colaborando con un equipo internacional multidisciplinario de 11 personas para asegurar el cumplimiento de plazos y estándares de calidad."
+          "Cargué, actualicé y validé datos de productos y catálogos de e-commerce para el equipo y los clientes.",
+          "Consulté y corregí bases de gran volumen con SQL y Snowflake.",
+          "Hice controles de calidad para detectar duplicados e inconsistencias, y corregirlos o reportarlos.",
+          "Trabajé en un equipo internacional de 11 personas con metodologías ágiles."
         ],
-        skills: ["SQL", "Snowflake", "Python", "Data Quality", "ClickUp"]
+        skills: ["SQL", "Snowflake", "Calidad de datos", "ClickUp"]
       }
     ],
 
     education: [
       {
-        institution: "Universidad Nacional del Oeste",
-        degree: "Licenciatura en Informática",
-        date: "Mar. 2020 - Presente",
-        logo: "/images/logo-uno.png"
+        institution: "Universidad Nacional de Hurlingham",
+        degree: "Licenciatura en Ciberseguridad",
+        date: "Inscripto, ingreso 2027"
       },
       {
         institution: "Universidad Nacional del Oeste",
         degree: "Tecnicatura Universitaria en Tecnologías Web",
-        date: "Mar. 2024 - Presente",
-        logo: "/images/logo-uno.png"
+        date: "2024 – 2026, título en trámite"
       }
     ],
 
     certifications: [
-      { title: "Connect and Protect: Networks and Network Security", issuer: "Google", date: "Sep. 2026", logo: "/images/logo-google.svg" },
-      { title: "Play It Safe: Manage Security Risks", issuer: "Google", date: "Ago. 2026", logo: "/images/logo-google.svg" },
-      { title: "Foundations of Cybersecurity", issuer: "Google", date: "Ago. 2026", logo: "/images/logo-google.svg" },
-      { title: "QA Engineer desde 0 hasta Avanzado", issuer: "Udemy", date: "Jun. 2025", logo: "/images/logo-udemy.png" },
-      { title: "Python Essentials 1", issuer: "Cisco", date: "Mar. 2024", logo: "/images/logo-cisco.svg" }
+      { title: "Connect and Protect: Networks and Network Security", issuer: "Google", date: "Sep. 2026", url: CERT_URLS.networks },
+      { title: "Play It Safe: Manage Security Risks", issuer: "Google", date: "Ago. 2026", url: CERT_URLS.risks },
+      { title: "Foundations of Cybersecurity", issuer: "Google", date: "Ago. 2026", url: CERT_URLS.foundations },
+      { title: "Python Essentials 1", issuer: "Cisco", date: "Mar. 2024", url: CERT_URLS.python }
     ],
-
-    languages: [
-      { name: "Español", level: "Nativo" },
-      { name: "Inglés", level: "Intermedio, lectura técnica avanzada" }
-    ],
-
-    softSkills: ["Atención al detalle", "Pensamiento analítico", "Comunicación", "Trabajo en equipo", "Resolución de problemas", "Adaptabilidad"],
 
     skills: [
-      { category: "Análisis de Datos", name: "SQL" },
-      { category: "Análisis de Datos", name: "Snowflake" },
-      { category: "Análisis de Datos", name: "Python" },
-      { category: "Análisis de Datos", name: "Validación e integridad de datos" },
-      { category: "Análisis de Datos", name: "Limpieza y deduplicación" },
-      { category: "Análisis de Datos", name: "Reportes y dashboards" },
-      { category: "QA y Automatización", name: "Diseño de casos de prueba" },
-      { category: "QA y Automatización", name: "Testing manual y automatizado" },
-      { category: "QA y Automatización", name: "Selenium" },
-      { category: "QA y Automatización", name: "Cypress" },
-      { category: "QA y Automatización", name: "Postman" },
-      { category: "QA y Automatización", name: "JIRA" },
-      { category: "Ciberseguridad", name: "Gestión de riesgos de seguridad" },
-      { category: "Ciberseguridad", name: "Seguridad de la información" },
-      { category: "Ciberseguridad", name: "Protección de datos" },
-      { category: "Automatización de procesos", name: "Scripts en Python" },
-      { category: "Automatización de procesos", name: "Automatización de flujos de trabajo" },
-      { category: "Automatización de procesos", name: "Optimización de procesos" },
-      { category: "Desarrollo Web", name: "React" },
-      { category: "Desarrollo Web", name: "Node.js" },
-      { category: "Desarrollo Web", name: "PostgreSQL" },
-      { category: "Desarrollo Web", name: "TypeScript" },
-      { category: "Herramientas", name: "Excel" },
-      { category: "Herramientas", name: "ClickUp" },
-      { category: "Herramientas", name: "Git y GitHub" },
-      { category: "Herramientas", name: "Jenkins" },
-      { category: "Herramientas", name: "Docker" },
-      { category: "Herramientas", name: "Google Workspace" },
-      { category: "IA aplicada", name: "Claude (Anthropic)" }
+      { category: "Datos", items: ["SQL", "Snowflake", "validación e integridad", "limpieza y deduplicación", "controles de calidad", "reportes y dashboards"] },
+      { category: "Bases de datos", items: ["PostgreSQL", "MySQL", "Snowflake", "Supabase", "Prisma"] },
+      { category: "Desarrollo web", items: ["React", "TypeScript", "JavaScript", "Node.js", "Express", "API REST", "JWT", "Tailwind CSS"] },
+      { category: "DevOps", items: ["Git", "GitHub Actions", "Docker", "Jenkins", "Linux", "Nginx", "PM2", "Postman"] },
+      { category: "Ciberseguridad", items: ["gestión de riesgos", "seguridad de redes", "seguridad de la información", "protección de datos"] },
+      { category: "Diseño", items: ["UI/UX", "identidad de marca", "Illustrator", "Photoshop"] },
+      { category: "Idiomas", items: ["español nativo", "inglés intermedio con lectura técnica avanzada"] }
     ],
 
     projects: [
       {
-        name: "Sistema de Facturación ARCA",
-        description: "Plataforma que simplifica la facturación electrónica con ARCA en simples pasos, reduciendo la complejidad del proceso para el cliente final.",
-        role: "Desarrollo full-stack",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/facturacion-arca-1.png",
-          "/images/projects/facturacion-arca-2.png",
-          "/images/projects/facturacion-arca-3.png"
-        ]
+        name: "Facturación ARCA",
+        description: "Facturación electrónica integrada con ARCA/AFIP. Varias empresas operan en el mismo sistema.",
+        points: [
+          "Certificados digitales: genera el CSR y las claves RSA",
+          "Alícuotas de IVA y facturas en PDF con código QR",
+          "Acceso con autenticación JWT"
+        ],
+        stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+        images: PROJECT_IMAGES.arca
       },
       {
         name: "Stock System Obras",
-        description: "Sistema de gestión integral para empresas constructoras: control de stock, seguimiento de obras, administración de empleados, sueldos y gastos.",
-        role: "Desarrollo full-stack",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/stock-system-obras-1.png",
-          "/images/projects/stock-system-obras-2.png",
-          "/images/projects/stock-system-obras-3.png",
-          "/images/projects/stock-system-obras-4.png"
-        ]
+        description: "Una constructora controla desde acá su stock, sus obras, los sueldos y los gastos.",
+        stack: ["React", "TypeScript", "PostgreSQL", "Docker"],
+        images: PROJECT_IMAGES.stock
       },
       {
         name: "Atenea Eat",
-        description: "Sistema de gestión integral para cafeterías: control de stock e insumos, mapa de mesas en vivo, cobranzas y personal organizado por roles (propietario, empleado).",
-        role: "Desarrollo full-stack",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/atenea-eat-1.png",
-          "/images/projects/atenea-eat-2.png",
-          "/images/projects/atenea-eat-3.png",
-          "/images/projects/atenea-eat-4.png",
-          "/images/projects/atenea-eat-5.png"
-        ]
+        description: "Gestión de cafeterías y restaurantes: mesas en vivo, caja, insumos y permisos por rol.",
+        stack: ["React", "TypeScript", "PostgreSQL", "Docker"],
+        images: PROJECT_IMAGES.eat
+      },
+      {
+        name: "Bitácora",
+        description: "Seguimiento de búsqueda laboral que puntúa cada oferta con criterios configurables. Práctica Profesional Supervisada en la UNO, aprobada con 10.",
+        stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Row Level Security"],
+        images: []
       },
       {
         name: "Buenos Hábitos",
-        description: "Aplicación para el seguimiento de hábitos diarios, instalable y con soporte offline (PWA).",
-        role: "Desarrollo full-stack",
-        stack: ["React", "TypeScript", "Firebase"],
-        images: [
-          "/images/projects/buenos-habitos-1.png",
-          "/images/projects/buenos-habitos-2.png",
-          "/images/projects/buenos-habitos-3.png"
-        ]
+        description: "Seguimiento de hábitos diarios. Se instala en el teléfono y funciona sin conexión.",
+        stack: ["React", "TypeScript", "Firebase", "PWA"],
+        images: PROJECT_IMAGES.habitos
       }
     ]
   },
 
   en: {
     name: "Agustín Elisey",
-    title: "Data Analyst & QA Engineer | SQL, Snowflake & Automation",
-    location: "Buenos Aires, Argentina",
+    title: "Data Analyst and full-stack developer",
+    location: "Ituzaingó, Buenos Aires",
     email: "agustinelisey22@gmail.com",
-    about: `Data Analyst and QA Engineer with 2+ years of experience in SQL, Snowflake, process automation and quality assurance in e-commerce environments. Specialized in designing SQL/Snowflake queries, automating workflows with Python and validating data integrity.
+    about: `I have spent more than 2 years between data and software. I started out loading and correcting e-commerce catalogs.
 
-Proven results: 60% improvement in operational efficiency by automating duplicate detection over 6,000+ monthly records (from 2 days down to 12 hours), and 70% fewer data errors thanks to systematic quality controls. Background in Web Technologies and Computer Science (Universidad Nacional del Oeste), certifications in Cybersecurity (Google) and QA Testing (Selenium, Cypress), and experience applying Artificial Intelligence (Claude, Anthropic) to optimize technical workflows. Also a FullStack developer on personal projects.`,
+Today I also build the systems where that data begins: interface, backend and deployment. I use Claude Code to move faster.
 
-    stats: [
-      { value: 60, suffix: "%", label: "more operational efficiency by automating duplicate detection" },
-      { value: 70, suffix: "%", label: "fewer data errors through systematic quality controls" },
-      { value: 6000, prefix: "+", label: "monthly records: from 2 days to 12 hours of processing" },
-      { value: 11, suffix: "", label: "people in the international team I worked with" }
-    ],
+I am completing a technical degree in Web Technologies and start a bachelor's in Cybersecurity in 2027.`,
 
     experience: [
       {
         company: "Atenea Tech",
-        role: "Co-founder & FullStack Developer",
-        type: "Full-time",
-        period: "Mar 2026 - Present",
-        location: "Remote",
+        role: "Co-founder and full-stack developer",
+        period: "March 2026 – today",
         bullets: [
-          "Co-founded Atenea Tech and led the frontend (React, Tailwind CSS) and backend (Node.js, Express, PostgreSQL) development of a SaaS product suite: construction stock management, electronic invoicing with ARCA, coffee shop management and an online academy.",
-          "Defined quality control and data validation processes across the modules of the ecosystem, and used Git/GitHub and Docker for versioning and deployment."
+          "Co-founded a venture with several SaaS products: electronic invoicing, construction stock, restaurant management and an online academy for barbershops.",
+          "I build the frontend with React, TypeScript and Tailwind CSS, and the backend with Node.js, Express, PostgreSQL and Prisma.",
+          "I deploy to a Linux VPS with Nginx and PM2, and version with GitHub Actions and Docker."
         ],
-        skills: ["React", "Node.js", "PostgreSQL", "Docker", "Git"]
+        skills: ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker"]
       },
       {
         company: "Shalion",
-        role: "Data Analyst",
-        type: "Part-time",
-        period: "May 2024 - Feb 2026",
-        location: "Buenos Aires · Hybrid",
+        role: "Data Entry Analyst",
+        period: "May 2024 – February 2026",
         bullets: [
-          "Automated the detection and removal of duplicate products and records over ~6,000 monthly records, cutting processing time from 2 days to 12 hours (leveraging the system's 1-hour refresh cycle) and raising operational efficiency by 60%.",
-          "Designed and optimized SQL and Snowflake queries to fix encoding errors and remove redundant data, reducing the error margin by 70% and raising information integrity.",
-          "Implemented data validation and quality checks on e-commerce flows, ensuring reliable information for decision-making and customer experience.",
-          "Managed and prioritized tasks in ClickUp under agile methodologies, collaborating with an international multidisciplinary team of 11 people to meet deadlines and quality standards."
+          "Loaded, updated and validated e-commerce product and catalog data for the team and its clients.",
+          "Queried and corrected high-volume databases with SQL and Snowflake.",
+          "Ran quality checks to find duplicates and inconsistencies, then fixed or reported them.",
+          "Worked in an international team of 11 using agile methods."
         ],
-        skills: ["SQL", "Snowflake", "Python", "Data Quality", "ClickUp"]
+        skills: ["SQL", "Snowflake", "Data quality", "ClickUp"]
       }
     ],
 
     education: [
       {
-        institution: "Universidad Nacional del Oeste",
-        degree: "Bachelor's Degree in Computer Science",
-        date: "Mar 2020 - Present",
-        logo: "/images/logo-uno.png"
+        institution: "Universidad Nacional de Hurlingham",
+        degree: "Bachelor's in Cybersecurity",
+        date: "Enrolled, starting 2027"
       },
       {
         institution: "Universidad Nacional del Oeste",
-        degree: "University Technical Degree in Web Technologies",
-        date: "Mar 2024 - Present",
-        logo: "/images/logo-uno.png"
+        degree: "Technical Degree in Web Technologies",
+        date: "2024 – 2026, diploma in process"
       }
     ],
 
     certifications: [
-      { title: "Connect and Protect: Networks and Network Security", issuer: "Google", date: "Sep 2026", logo: "/images/logo-google.svg" },
-      { title: "Play It Safe: Manage Security Risks", issuer: "Google", date: "Aug 2026", logo: "/images/logo-google.svg" },
-      { title: "Foundations of Cybersecurity", issuer: "Google", date: "Aug 2026", logo: "/images/logo-google.svg" },
-      { title: "QA Engineer desde 0 hasta Avanzado", issuer: "Udemy", date: "Jun 2025", logo: "/images/logo-udemy.png" },
-      { title: "Python Essentials 1", issuer: "Cisco", date: "Mar 2024", logo: "/images/logo-cisco.svg" }
+      { title: "Connect and Protect: Networks and Network Security", issuer: "Google", date: "Sep 2026", url: CERT_URLS.networks },
+      { title: "Play It Safe: Manage Security Risks", issuer: "Google", date: "Aug 2026", url: CERT_URLS.risks },
+      { title: "Foundations of Cybersecurity", issuer: "Google", date: "Aug 2026", url: CERT_URLS.foundations },
+      { title: "Python Essentials 1", issuer: "Cisco", date: "Mar 2024", url: CERT_URLS.python }
     ],
-
-    languages: [
-      { name: "Spanish", level: "Native" },
-      { name: "English", level: "Intermediate, advanced technical reading" }
-    ],
-
-    softSkills: ["Attention to detail", "Analytical thinking", "Communication", "Teamwork", "Problem solving", "Adaptability"],
 
     skills: [
-      { category: "Data Analysis", name: "SQL" },
-      { category: "Data Analysis", name: "Snowflake" },
-      { category: "Data Analysis", name: "Python" },
-      { category: "Data Analysis", name: "Data validation and integrity" },
-      { category: "Data Analysis", name: "Data cleaning and deduplication" },
-      { category: "Data Analysis", name: "Reports and dashboards" },
-      { category: "QA & Automation", name: "Test case design" },
-      { category: "QA & Automation", name: "Manual and automated testing" },
-      { category: "QA & Automation", name: "Selenium" },
-      { category: "QA & Automation", name: "Cypress" },
-      { category: "QA & Automation", name: "Postman" },
-      { category: "QA & Automation", name: "JIRA" },
-      { category: "Cybersecurity", name: "Security risk management" },
-      { category: "Cybersecurity", name: "Information security" },
-      { category: "Cybersecurity", name: "Data protection" },
-      { category: "Process Automation", name: "Python scripts" },
-      { category: "Process Automation", name: "Workflow automation" },
-      { category: "Process Automation", name: "Process optimization" },
-      { category: "Web Development", name: "React" },
-      { category: "Web Development", name: "Node.js" },
-      { category: "Web Development", name: "PostgreSQL" },
-      { category: "Web Development", name: "TypeScript" },
-      { category: "Tools", name: "Excel" },
-      { category: "Tools", name: "ClickUp" },
-      { category: "Tools", name: "Git & GitHub" },
-      { category: "Tools", name: "Jenkins" },
-      { category: "Tools", name: "Docker" },
-      { category: "Tools", name: "Google Workspace" },
-      { category: "Applied AI", name: "Claude (Anthropic)" }
+      { category: "Data", items: ["SQL", "Snowflake", "validation and integrity", "cleaning and deduplication", "quality checks", "reports and dashboards"] },
+      { category: "Databases", items: ["PostgreSQL", "MySQL", "Snowflake", "Supabase", "Prisma"] },
+      { category: "Web development", items: ["React", "TypeScript", "JavaScript", "Node.js", "Express", "REST APIs", "JWT", "Tailwind CSS"] },
+      { category: "DevOps", items: ["Git", "GitHub Actions", "Docker", "Jenkins", "Linux", "Nginx", "PM2", "Postman"] },
+      { category: "Cybersecurity", items: ["risk management", "network security", "information security", "data protection"] },
+      { category: "Design", items: ["UI/UX", "brand identity", "Illustrator", "Photoshop"] },
+      { category: "Languages", items: ["native Spanish", "intermediate English with advanced technical reading"] }
     ],
 
     projects: [
       {
-        name: "Sistema de Facturación ARCA",
-        description: "A platform that simplifies electronic invoicing with ARCA in a few simple steps, reducing process complexity for the end client.",
-        role: "Full-stack Development",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/facturacion-arca-1.png",
-          "/images/projects/facturacion-arca-2.png",
-          "/images/projects/facturacion-arca-3.png"
-        ]
+        name: "Facturación ARCA",
+        description: "Electronic invoicing integrated with ARCA/AFIP, Argentina's tax agency. Several companies run on the same system.",
+        points: [
+          "Digital certificates: generates the CSR and RSA keys",
+          "VAT rates and PDF invoices with a QR code",
+          "Access with JWT authentication"
+        ],
+        stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+        images: PROJECT_IMAGES.arca
       },
       {
         name: "Stock System Obras",
-        description: "A comprehensive management system for construction companies: stock control, project tracking, staff administration, payroll and expenses.",
-        role: "Full-stack Development",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/stock-system-obras-1.png",
-          "/images/projects/stock-system-obras-2.png",
-          "/images/projects/stock-system-obras-3.png",
-          "/images/projects/stock-system-obras-4.png"
-        ]
+        description: "Where a construction company tracks its stock, sites, payroll and expenses.",
+        stack: ["React", "TypeScript", "PostgreSQL", "Docker"],
+        images: PROJECT_IMAGES.stock
       },
       {
         name: "Atenea Eat",
-        description: "A comprehensive management system for coffee shops: stock and supplies control, live table map, payment collection, and role-based staff management (owner, employee).",
-        role: "Full-stack Development",
-        stack: ["React", "TypeScript", "PostgreSQL", "Docker", "Tailwind CSS"],
-        images: [
-          "/images/projects/atenea-eat-1.png",
-          "/images/projects/atenea-eat-2.png",
-          "/images/projects/atenea-eat-3.png",
-          "/images/projects/atenea-eat-4.png",
-          "/images/projects/atenea-eat-5.png"
-        ]
+        description: "Management for cafés and restaurants: live tables, checkout, supplies and role permissions.",
+        stack: ["React", "TypeScript", "PostgreSQL", "Docker"],
+        images: PROJECT_IMAGES.eat
+      },
+      {
+        name: "Bitácora",
+        description: "A job search tracker that scores each offer against configurable criteria. Supervised professional project at UNO, graded 10 out of 10.",
+        stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Row Level Security"],
+        images: []
       },
       {
         name: "Buenos Hábitos",
-        description: "An app for tracking daily habits, installable with offline support (PWA).",
-        role: "Full-stack Development",
-        stack: ["React", "TypeScript", "Firebase"],
-        images: [
-          "/images/projects/buenos-habitos-1.png",
-          "/images/projects/buenos-habitos-2.png",
-          "/images/projects/buenos-habitos-3.png"
-        ]
+        description: "A daily habit tracker that installs on your phone and works offline.",
+        stack: ["React", "TypeScript", "Firebase", "PWA"],
+        images: PROJECT_IMAGES.habitos
       }
     ]
   }
 };
 
-// Textos fijos de la interfaz (nav, botones, encabezados, footer, chat, demo, aria-labels).
+// Textos fijos de la interfaz.
 const UI_STRINGS = {
   es: {
-    nav: { about: "Sobre mí", experience: "Experiencia", projects: "Proyectos", skills: "Skills", contact: "Contacto" },
+    skip: "Saltar al contenido",
+    nav: { projects: "Proyectos", experience: "Experiencia", about: "Sobre mí", skills: "Habilidades", contact: "Contacto" },
     hero: {
-      line1: "Agustín",
-      line2: "Elisey",
-      sub: "Data Analyst & QA Engineer. Con SQL, Snowflake y Python hago que los datos sean confiables y que el software no falle.",
-      downloadCv: "Descargar CV",
-      contact: "Hablemos"
+      role: "Data Analyst y Full Stack",
+      sub: "Trabajé validando datos de e-commerce con SQL y Snowflake. Hoy desarrollo productos SaaS en Atenea Tech, que cofundé.",
+      downloadCv: "Descargar CV"
     },
     sections: {
-      stats: "Resultados que se miden",
-      demo: "Así limpio 6.000 registros",
+      projects: "Software que diseñé y construí",
+      demo: "Una fila por producto",
+      experience: "Dónde trabajé",
       about: "Sobre mí",
-      projects: "Proyectos",
-      experience: "Experiencia",
+      skills: "Con qué trabajo",
       education: "Formación",
       certifications: "Certificaciones",
-      skills: "Habilidades",
-      softSkills: "Habilidades blandas",
-      languages: "Idiomas",
       assistant: "Preguntale a mi asistente",
-      contact: "Si tus datos importan, hablemos."
+      contact: "¿Trabajamos juntos?"
     },
     demo: {
-      intro: "Una tabla con duplicados, tal como llegan. Ejecutá la consulta y mirá qué queda.",
+      intro: "El mismo producto cargado varias veces es un problema clásico en un catálogo. Esta consulta conserva la versión más reciente y no borra nada de la tabla original.",
+      engine: "Motor de base de datos",
       run: "Ejecutar consulta",
       reset: "Volver a empezar",
-      running: "Ejecutando...",
-      before: "registros",
-      after: "únicos",
-      removed: "duplicados eliminados",
-      colSku: "sku",
+      running: "Ejecutando…",
+      before: "filas leídas",
+      after: "filas únicas",
+      removed: "duplicados afuera",
       colName: "producto",
-      colStatus: "estado",
-      dup: "duplicado",
-      ok: "ok",
-      done: "Listo. Lo mismo, pero sobre ~6.000 registros por mes: de 2 días a 12 horas."
+      sample: "Datos de ejemplo. La columna rn numera las versiones de cada sku, de la más nueva a la más vieja.",
+      done: "Listo: quedó una fila por producto, siempre la más reciente."
     },
-    project: {
-      previewSoon: "Vista previa próximamente",
-      viewGallery: "Ver galería",
-      viewMore: "Ver más"
-    },
+    project: { gallery: "Ver capturas", previewSoon: "Vista previa próximamente" },
+    cert: { view: "Ver certificado" },
     ai: {
-      title: "Asistente Virtual",
-      sub: "Respondo sobre su experiencia, formación, proyectos y skills.",
-      placeholder: "Escribí tu consulta...",
-      welcome: "¡Hola! Soy el asistente virtual de Agustín. Preguntame sobre su experiencia, formación, proyectos o habilidades técnicas.",
-      you: "Tú",
+      title: "Asistente",
+      sub: "Conoce mi experiencia, mis proyectos y mi formación. Puede equivocarse: ante la duda, escribime.",
+      placeholder: "Escribí tu pregunta",
+      welcome: "Hola, soy el asistente de Agustín. ¿Qué querés saber sobre su trabajo?",
+      you: "Vos",
       assistant: "Asistente",
-      thinking: "Escribiendo...",
+      thinking: "Escribiendo",
       send: "Enviar",
-      connectionError: "No pude conectar con el asistente. Por favor intentá nuevamente en unos segundos."
+      connectionError: "No pude conectarme. Probá de nuevo en unos segundos."
     },
-    footer: {
-      location: "Buenos Aires, Argentina",
-      copyright: "© 2026 Agustín Elisey. Todos los derechos reservados."
-    },
+    footer: { location: "Ituzaingó, Buenos Aires, Argentina", copyright: "© 2026 Agustín Elisey" },
     aria: {
-      themeToggle: "Cambiar tema claro/oscuro",
-      langToggle: "Cambiar idioma",
+      themeToggle: "Cambiar tema claro u oscuro",
+      langToggle: "Switch to English",
       modalClose: "Cerrar",
       modalPrev: "Anterior",
       modalNext: "Siguiente"
@@ -396,66 +312,54 @@ const UI_STRINGS = {
   },
 
   en: {
-    nav: { about: "About", experience: "Experience", projects: "Projects", skills: "Skills", contact: "Contact" },
+    skip: "Skip to content",
+    nav: { projects: "Projects", experience: "Experience", about: "About", skills: "Skills", contact: "Contact" },
     hero: {
-      line1: "Agustín",
-      line2: "Elisey",
-      sub: "Data Analyst & QA Engineer. With SQL, Snowflake and Python I make data reliable and keep software from breaking.",
-      downloadCv: "Download CV",
-      contact: "Let's talk"
+      role: "Data Analyst and Full Stack",
+      sub: "I validated e-commerce data with SQL and Snowflake. Today I build SaaS products at Atenea Tech, which I co-founded.",
+      downloadCv: "Download CV"
     },
     sections: {
-      stats: "Results you can measure",
-      demo: "How I clean 6,000 records",
+      projects: "Software I designed and built",
+      demo: "One row per product",
+      experience: "Where I have worked",
       about: "About me",
-      projects: "Projects",
-      experience: "Experience",
+      skills: "What I work with",
       education: "Education",
       certifications: "Certifications",
-      skills: "Skills",
-      softSkills: "Soft skills",
-      languages: "Languages",
       assistant: "Ask my assistant",
-      contact: "If your data matters, let's talk."
+      contact: "Shall we work together?"
     },
     demo: {
-      intro: "A table with duplicates, as it arrives. Run the query and see what's left.",
+      intro: "The same product loaded several times is a classic catalog problem. This query keeps the latest version and deletes nothing from the original table.",
+      engine: "Database engine",
       run: "Run query",
       reset: "Start over",
-      running: "Running...",
-      before: "records",
-      after: "unique",
-      removed: "duplicates removed",
-      colSku: "sku",
+      running: "Running…",
+      before: "rows read",
+      after: "unique rows",
+      removed: "duplicates out",
       colName: "product",
-      colStatus: "status",
-      dup: "duplicate",
-      ok: "ok",
-      done: "Done. The same thing over ~6,000 records a month: from 2 days to 12 hours."
+      sample: "Sample data. The rn column numbers the versions of each sku, from newest to oldest.",
+      done: "Done: one row per product, always the latest."
     },
-    project: {
-      previewSoon: "Preview coming soon",
-      viewGallery: "View gallery",
-      viewMore: "View more"
-    },
+    project: { gallery: "View screenshots", previewSoon: "Preview coming soon" },
+    cert: { view: "View certificate" },
     ai: {
-      title: "Virtual Assistant",
-      sub: "I answer about his experience, education, projects and skills.",
-      placeholder: "Type your question...",
-      welcome: "Hi! I'm Agustín's virtual assistant. Ask me about his experience, education, projects or technical skills.",
+      title: "Assistant",
+      sub: "It knows my experience, projects and education. It can be wrong: if in doubt, write to me.",
+      placeholder: "Type your question",
+      welcome: "Hi, I'm Agustín's assistant. What would you like to know about his work?",
       you: "You",
       assistant: "Assistant",
-      thinking: "Typing...",
+      thinking: "Typing",
       send: "Send",
-      connectionError: "I couldn't connect to the assistant. Please try again in a few seconds."
+      connectionError: "I couldn't connect. Please try again in a few seconds."
     },
-    footer: {
-      location: "Buenos Aires, Argentina",
-      copyright: "© 2026 Agustín Elisey. All rights reserved."
-    },
+    footer: { location: "Ituzaingó, Buenos Aires, Argentina", copyright: "© 2026 Agustín Elisey" },
     aria: {
-      themeToggle: "Toggle light/dark theme",
-      langToggle: "Change language",
+      themeToggle: "Toggle light or dark theme",
+      langToggle: "Cambiar a español",
       modalClose: "Close",
       modalPrev: "Previous",
       modalNext: "Next"

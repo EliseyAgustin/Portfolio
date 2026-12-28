@@ -63,7 +63,7 @@ CONTEXT:
 - Education: ${JSON.stringify(data.education)}
 - Certifications: ${JSON.stringify(data.certifications)}
 - Projects: ${JSON.stringify(data.projects)}
-- Skills: ${data.skills.map(s => s.name).join(", ")}
+- Skills: ${data.skills.map(s => `${s.category}: ${s.items.join(", ")}`).join("; ")}
 
 RESPONSE RULES (CRITICAL):
 1. BREVITY: Always answer briefly and directly. No long introductions.
@@ -88,7 +88,7 @@ CONTEXTO:
 - Educación: ${JSON.stringify(data.education)}
 - Certificaciones: ${JSON.stringify(data.certifications)}
 - Proyectos: ${JSON.stringify(data.projects)}
-- Aptitudes: ${data.skills.map(s => s.name).join(", ")}
+- Aptitudes: ${data.skills.map(s => `${s.category}: ${s.items.join(", ")}`).join("; ")}
 
 REGLAS DE RESPUESTA (CRÍTICAS):
 1. BREVEDAD: Responde siempre de forma corta y directa. No uses introducciones largas.
@@ -133,79 +133,37 @@ function generateFallbackResponse(userMessage, lang) {
   const data = PORTFOLIO_DATA[lang];
   const message = userMessage.toLowerCase();
 
+  const has = (...words) => words.some(w => message.includes(w));
+  const [job] = data.experience;
+  const education = data.education.map(e => `${e.degree} (${e.institution}, ${e.date})`).join('; ');
+  const certifications = data.certifications.map(c => `${c.title} (${c.issuer})`).join(', ');
+  const projects = data.projects.map(p => p.name).join(', ');
+  const skills = data.skills.slice(0, 3).map(s => `${s.category}: ${s.items.slice(0, 4).join(', ')}`).join('. ');
+
   if (lang === 'en') {
-    if (message.includes('experience') || message.includes('work') || message.includes('job')) {
-      return `I currently work as ${data.experience[0].role} at ${data.experience[0].company} since ${data.experience[0].period}. My main skills include: ${data.experience[0].skills.slice(0, 3).join(', ')}.`;
-    }
-    if (message.includes('education') || message.includes('degree') || message.includes('universit')) {
-      return `I have a Bachelor's Degree in Computer Science and a Technical Degree in Web Technologies, both from Universidad Nacional del Oeste.`;
-    }
-    if (message.includes('certif')) {
-      const list = data.certifications.map(c => `${c.title} (${c.issuer})`).join(', ');
-      return `I hold these certifications: ${list}.`;
-    }
-    if (message.includes('skill') || message.includes('technolog')) {
-      return `My main technical skills are: ${data.skills.slice(0, 6).map(s => s.name).join(', ')}. Specialized in data analysis and QA.`;
-    }
-    if (message.includes('project')) {
-      return `I've worked on projects like ${data.projects.map(p => p.name).join(', ')}. You can see the details of each one in the Projects section.`;
-    }
-    if (message.includes('sql') || message.includes('database')) {
-      return `I use SQL for data validation, analysis and detecting inconsistencies in production environments.`;
-    }
-    if (message.includes('qa') || message.includes('testing') || message.includes('quality')) {
-      return `My QA experience includes: manual testing, automation, test cases, and working with JIRA in agile environments.`;
-    }
-    if (message.includes('contact') || message.includes('email') || message.includes('linkedin')) {
-      return `You can reach me through LinkedIn or check the contact section at the bottom of the portfolio.`;
-    }
-    if (message.includes('hi') || message.includes('hello')) {
-      return `Hi! I'm here to answer questions about Agustín's experience, skills and education. What would you like to know?`;
-    }
-    return `I can help with info about: work experience, education, certifications, projects, technical skills, SQL, QA/Testing. What are you interested in?`;
+    if (has('experience', 'work', 'job')) return `Agustín is ${job.role} at ${job.company} (${job.period}). Before that: ${data.experience[1].role} at ${data.experience[1].company}.`;
+    if (has('education', 'degree', 'universit', 'study')) return `Education: ${education}.`;
+    if (has('certif')) return `Certifications: ${certifications}.`;
+    if (has('skill', 'technolog', 'stack')) return `${skills}.`;
+    if (has('project')) return `Projects: ${projects}. Each one is described in the Projects section.`;
+    if (has('sql', 'database', 'snowflake', 'quality')) return `At Shalion, Agustín used SQL and Snowflake to query and correct high-volume databases, and ran quality checks to find duplicates and inconsistencies.`;
+    if (has('contact', 'email', 'linkedin')) return `You can write to ${data.email} or use LinkedIn. Both are at the bottom of the page.`;
+    return `I can tell you about Agustín's experience, projects, skills, education and certifications. What would you like to know?`;
   }
 
-  if (message.includes('experiencia') || message.includes('trabajo')) {
-    return `Actualmente trabajo como ${data.experience[0].role} en ${data.experience[0].company} desde ${data.experience[0].period}. Mis principales habilidades incluyen: ${data.experience[0].skills.slice(0, 3).join(', ')}.`;
-  }
-
-  if (message.includes('educación') || message.includes('estudios') || message.includes('universidad')) {
-    return `Tengo una Licenciatura en Informática y una Tecnicatura en Tecnologías Web, ambas de la Universidad Nacional del Oeste.`;
-  }
-
-  if (message.includes('certificación') || message.includes('certificado')) {
-    const list = data.certifications.map(c => `${c.title} (${c.issuer})`).join(', ');
-    return `Cuento con estas certificaciones: ${list}.`;
-  }
-
-  if (message.includes('skills') || message.includes('habilidades') || message.includes('tecnologías')) {
-    return `Mis principales skills técnicas son: ${data.skills.slice(0, 6).map(s => s.name).join(', ')}. Especializado en análisis de datos y QA.`;
-  }
-
-  if (message.includes('proyecto')) {
-    return `Trabajé en proyectos como ${data.projects.map(p => p.name).join(', ')}. Podés ver el detalle de cada uno en la sección de Proyectos.`;
-  }
-
-  if (message.includes('sql') || message.includes('base de datos')) {
-    return `Utilizo SQL para validación de datos, análisis y detección de inconsistencias en entornos de producción.`;
-  }
-
-  if (message.includes('qa') || message.includes('testing') || message.includes('calidad')) {
-    return `Mi experiencia en QA incluye: testing manual, automatización, casos de prueba, y trabajo con JIRA en entornos ágiles.`;
-  }
-
-  if (message.includes('contacto') || message.includes('email') || message.includes('linkedin')) {
-    return `Puedes contactarme a través de LinkedIn o consultar la sección de contacto al final del portafolio.`;
-  }
-
-  if (message.includes('hola') || message.includes('buenos días') || message.includes('buenas tardes')) {
-    return `¡Hola! Estoy aquí para responder preguntas sobre la experiencia, habilidades y formación de Agustín. ¿Qué te gustaría saber?`;
-  }
-
-  return `Puedo ayudarte con información sobre: experiencia laboral, educación, certificaciones, proyectos, skills técnicas, SQL, QA/Testing. ¿Qué te interesa saber?`;
+  if (has('experiencia', 'trabaj')) return `Agustín es ${job.role} en ${job.company} (${job.period}). Antes: ${data.experience[1].role} en ${data.experience[1].company}.`;
+  if (has('educación', 'educacion', 'formación', 'formacion', 'estudi', 'universidad', 'carrera')) return `Formación: ${education}.`;
+  if (has('certific')) return `Certificaciones: ${certifications}.`;
+  if (has('skill', 'habilidad', 'tecnolog', 'stack')) return `${skills}.`;
+  if (has('proyecto')) return `Proyectos: ${projects}. Cada uno está descripto en la sección Proyectos.`;
+  if (has('sql', 'base de datos', 'bases de datos', 'snowflake', 'calidad')) return `En Shalion, Agustín usó SQL y Snowflake para consultar y corregir bases de gran volumen, e hizo controles de calidad para detectar duplicados e inconsistencias.`;
+  if (has('contact', 'email', 'mail', 'linkedin')) return `Podés escribir a ${data.email} o por LinkedIn. Los dos están al final de la página.`;
+  return `Puedo contarte sobre la experiencia, los proyectos, las habilidades, la formación y las certificaciones de Agustín. ¿Qué querés saber?`;
 }
 
 const MAX_MESSAGE_LENGTH = 500;
+// Si Gemini tarda más que esto, se responde con los datos del CV
+const AI_TIMEOUT_MS = 12000;
 
 // Ruta API para el chatbot
 app.post('/api/chat', chatLimiter, async (req, res) => {
@@ -230,7 +188,7 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
     // Usar Gemini AI si está disponible
     if (model) {
       try {
-        const result = await model.generateContent(message);
+        const result = await model.generateContent(message, { timeout: AI_TIMEOUT_MS });
         const response = result.response.text();
         return res.json({ response });
       } catch (aiError) {
