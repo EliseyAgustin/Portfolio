@@ -22,6 +22,7 @@ function t(path) {
 // Aplica las traducciones a todo el texto fijo marcado con data-i18n* en el HTML
 function applyStaticTranslations() {
   document.documentElement.lang = currentLang;
+  document.title = `${getData().name} | ${getData().title}`;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n);
@@ -41,7 +42,6 @@ function applyStaticTranslations() {
 
 // Vuelve a renderizar todo el contenido dinámico (datos del portafolio) en el idioma actual
 function renderDynamicContent() {
-  renderStats();
   renderAbout();
   renderExperience();
   renderProjects();
@@ -111,72 +111,51 @@ function revealPassed() {
 window.addEventListener('scroll', () => requestAnimationFrame(revealPassed), { passive: true });
 setInterval(revealPassed, 500);
 
-// --- Resultados (con conteo animado) ---
-function formatNumber(n) {
-  return currentLang === 'es' ? n.toLocaleString('es-AR') : n.toLocaleString('en-US');
-}
+// --- Demo: una fila por producto ---
+// La misma idea en los dos motores: Snowflake filtra la función de ventana con
+// QUALIFY; PostgreSQL no tiene QUALIFY y lo resuelve con DISTINCT ON.
+const DEMO_QUERIES = {
+  snowflake: `<b>SELECT</b> *
+<b>FROM</b> productos
+<b>QUALIFY</b> <b>ROW_NUMBER</b>() <b>OVER</b> (
+  <b>PARTITION BY</b> sku
+  <b>ORDER BY</b> updated_at <b>DESC</b>
+) = 1;`,
+  postgres: `<b>SELECT DISTINCT ON</b> (sku) *
+<b>FROM</b> productos
+<b>ORDER BY</b>
+  sku,
+  updated_at <b>DESC</b>;`
+};
 
-function renderStats() {
-  const container = document.getElementById('statsContainer');
-  container.innerHTML = '';
-
-  getData().stats.forEach((stat, i) => {
-    const item = el('div', 'rv');
-    item.style.setProperty('--d', i);
-    item.innerHTML = `
-      <div class="stat-num" data-count="${stat.value}" data-prefix="${stat.prefix || ''}" data-suffix="${stat.suffix || ''}">${stat.prefix || ''}${formatNumber(stat.value)}${stat.suffix || ''}</div>
-      <p class="stat-label">${esc(stat.label)}</p>
-    `;
-    container.appendChild(item);
-  });
-
-  setupCountUp();
-}
-
-function setupCountUp() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
-
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      obs.unobserve(entry.target);
-      const node = entry.target;
-      const end = Number(node.dataset.count);
-      const prefix = node.dataset.prefix;
-      const suffix = node.dataset.suffix;
-      const start = performance.now();
-      const dur = 1400;
-      (function tick(now) {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 4);
-        node.textContent = prefix + formatNumber(Math.round(end * eased)) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-    });
-  }, { threshold: 0.6 });
-
-  document.querySelectorAll('.stat-num').forEach(n => obs.observe(n));
-}
-
-// --- Demo: detección de duplicados ---
 const DEMO_ROWS = [
-  ['SKU-1001', 'Zapatilla Runner', false],
-  ['SKU-1002', 'Mochila Urbana', false],
-  ['SKU-1001', 'Zapatilla Runner', true],
-  ['SKU-1003', 'Campera Térmica', false],
-  ['SKU-1002', 'Mochila Urbana', true],
-  ['SKU-1004', 'Gorra Trucker', false],
-  ['SKU-1005', 'Botella Inox', false],
-  ['SKU-1003', 'Campera Térmica', true],
-  ['SKU-1006', 'Remera Algodón', false],
-  ['SKU-1001', 'Zapatilla Runner', true],
-  ['SKU-1007', 'Short Deportivo', false],
-  ['SKU-1004', 'Gorra Trucker', true]
+  { sku: 'SKU-1001', es: 'Zapatilla Runner', en: 'Runner shoe', updated: '2026-01-12' },
+  { sku: 'SKU-1001', es: 'Zapatilla Runner', en: 'Runner shoe', updated: '2026-02-20' },
+  { sku: 'SKU-1003', es: 'Campera Térmica', en: 'Thermal jacket', updated: '2026-01-15' },
+  { sku: 'SKU-1002', es: 'Mochila Urbana', en: 'City backpack', updated: '2026-02-18' },
+  { sku: 'SKU-1001', es: 'Zapatilla Runner', en: 'Runner shoe', updated: '2026-02-03' },
+  { sku: 'SKU-1003', es: 'Campera Térmica', en: 'Thermal jacket', updated: '2026-02-19' },
+  { sku: 'SKU-1004', es: 'Gorra Trucker', en: 'Trucker cap', updated: '2026-02-17' },
+  { sku: 'SKU-1002', es: 'Mochila Urbana', en: 'City backpack', updated: '2026-01-29' },
+  { sku: 'SKU-1005', es: 'Botella Inox', en: 'Steel bottle', updated: '2026-02-11' },
+  { sku: 'SKU-1006', es: 'Remera Algodón', en: 'Cotton tee', updated: '2026-02-14' },
+  { sku: 'SKU-1004', es: 'Gorra Trucker', en: 'Trucker cap', updated: '2026-01-30' },
+  { sku: 'SKU-1007', es: 'Short Deportivo', en: 'Sport shorts', updated: '2026-02-09' }
 ];
+
+// Equivale a ROW_NUMBER() OVER (PARTITION BY sku ORDER BY updated_at DESC)
+function rowNumber(row) {
+  return 1 + DEMO_ROWS.filter(r => r.sku === row.sku && r.updated > row.updated).length;
+}
 
 let demoRunning = false;
 let demoTimers = [];
+
+function setDemoCounts(unique, removed) {
+  document.getElementById('demoTotal').textContent = DEMO_ROWS.length;
+  document.getElementById('demoUnique').textContent = unique;
+  document.getElementById('demoRemoved').textContent = removed;
+}
 
 function renderDemo() {
   demoTimers.forEach(clearTimeout);
@@ -185,20 +164,20 @@ function renderDemo() {
 
   const body = document.getElementById('demoBody');
   body.innerHTML = '';
-  DEMO_ROWS.forEach(([sku, name, dup]) => {
+  DEMO_ROWS.forEach(row => {
+    const rn = rowNumber(row);
     const tr = document.createElement('tr');
-    tr.className = dup ? 'is-dup' : 'is-ok';
-    tr.innerHTML = `<td>${sku}</td><td>${name}</td><td>${dup ? t('demo.dup') : t('demo.ok')}</td>`;
+    if (rn > 1) tr.className = 'is-dup';
+    tr.innerHTML = `<td>${row.sku}</td><td>${row[currentLang]}</td><td>${row.updated}</td><td>${rn}</td>`;
     body.appendChild(tr);
   });
 
-  document.getElementById('demoTotal').textContent = DEMO_ROWS.length;
-  document.getElementById('demoUnique').textContent = '-';
-  document.getElementById('demoRemoved').textContent = '-';
+  setDemoCounts('–', '–');
   document.getElementById('demoDone').textContent = '';
-  document.getElementById('demoRun').hidden = false;
-  document.getElementById('demoRun').disabled = false;
-  document.getElementById('demoRun').textContent = t('demo.run');
+  const run = document.getElementById('demoRun');
+  run.hidden = false;
+  run.disabled = false;
+  run.textContent = t('demo.run');
   document.getElementById('demoReset').hidden = true;
 }
 
@@ -206,176 +185,131 @@ function runDemo() {
   if (demoRunning) return;
   demoRunning = true;
 
-  const runBtn = document.getElementById('demoRun');
-  runBtn.disabled = true;
-  runBtn.textContent = t('demo.running');
+  const run = document.getElementById('demoRun');
+  run.disabled = true;
+  run.textContent = t('demo.running');
 
   const rows = Array.from(document.querySelectorAll('#demoBody tr'));
-  const step = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 20 : 170;
+  const step = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 90;
   let removed = 0;
+  setDemoCounts(DEMO_ROWS.length, 0);
 
+  // Primero se marcan los duplicados, después salen todos juntos
   rows.forEach((tr, i) => {
     demoTimers.push(setTimeout(() => {
-      tr.classList.add('scanning');
-      demoTimers.push(setTimeout(() => {
-        tr.classList.remove('scanning');
-        if (tr.classList.contains('is-dup')) {
-          tr.classList.add('gone');
-          removed++;
-          document.getElementById('demoRemoved').textContent = removed;
-          document.getElementById('demoUnique').textContent = DEMO_ROWS.length - removed;
-          demoTimers.push(setTimeout(() => tr.classList.add('hidden'), 450));
-        }
-      }, step));
+      if (!tr.classList.contains('is-dup')) return;
+      tr.classList.add('gone');
+      removed++;
+      setDemoCounts(DEMO_ROWS.length - removed, removed);
     }, i * step));
   });
 
   demoTimers.push(setTimeout(() => {
+    rows.forEach(tr => { if (tr.classList.contains('gone')) tr.hidden = true; });
     demoRunning = false;
     document.getElementById('demoDone').textContent = t('demo.done');
-    runBtn.hidden = true;
-    document.getElementById('demoReset').hidden = false;
-    document.getElementById('demoReset').focus();
-  }, rows.length * step + step + 600));
+    const reset = document.getElementById('demoReset');
+    const hadFocus = document.activeElement === run || document.activeElement === document.body;
+    run.hidden = true;
+    reset.hidden = false;
+    if (hadFocus) reset.focus({ preventScroll: true });
+  }, rows.length * step + (step ? 500 : 0)));
 }
 
 function setupDemo() {
+  const code = document.getElementById('demoCode');
+  const tabs = document.querySelectorAll('[data-engine]');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(other => other.setAttribute('aria-pressed', String(other === tab)));
+    code.innerHTML = DEMO_QUERIES[tab.dataset.engine];
+    renderDemo();
+  }));
+  code.innerHTML = DEMO_QUERIES.snowflake;
+
   document.getElementById('demoRun').addEventListener('click', runDemo);
   document.getElementById('demoReset').addEventListener('click', () => {
     renderDemo();
-    document.getElementById('demoRun').focus();
+    document.getElementById('demoRun').focus({ preventScroll: true });
   });
   renderDemo();
 }
 
-// Renderizar contenido About
+// --- Contenido ---
 function renderAbout() {
-  const container = document.getElementById('aboutContent');
-  container.innerHTML = '';
-  getData().about.split('\n\n').forEach(paragraph => {
-    const p = document.createElement('p');
-    p.textContent = paragraph;
-    container.appendChild(p);
-  });
-
-  const langs = document.getElementById('languagesContainer');
-  langs.innerHTML = getData().languages.map(l => `<li>${esc(l.name)}<small>${esc(l.level)}</small></li>`).join('');
-
-  const soft = document.getElementById('softSkillsContainer');
-  soft.innerHTML = getData().softSkills.map(s => `<li>${esc(s)}</li>`).join('');
+  document.getElementById('aboutContent').innerHTML =
+    getData().about.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
 }
 
-// Renderizar experiencia
 function renderExperience() {
-  const container = document.getElementById('experienceContainer');
-  container.innerHTML = '';
-
-  getData().experience.forEach(exp => {
-    const job = el('article', 'job');
-    job.innerHTML = `
-      <div class="rv">
-        <h3 class="job-company">${esc(exp.company)}</h3>
-        <p class="job-role">${esc(exp.role)}</p>
-        <p class="job-meta">${esc(exp.type)} · ${esc(exp.location)}</p>
-        <span class="job-period">${esc(exp.period)}</span>
+  document.getElementById('experienceContainer').innerHTML = getData().experience.map(exp => `
+    <article class="job rv">
+      <div>
+        <h3 class="h3">${esc(exp.company)}</h3>
+        <p>${esc(exp.role)}</p>
+        <p class="dim">${esc(exp.period)}</p>
       </div>
-      <div class="rv" style="--d:2">
+      <div>
         <ul class="job-bullets">${exp.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-        <ul class="chips">${exp.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        <p class="stack">${exp.skills.map(esc).join(', ')}</p>
       </div>
-    `;
-    container.appendChild(job);
-  });
+    </article>`).join('');
 }
 
-// Renderizar proyectos
+// Con capturas: imagen grande. El primero va destacado; el resto de a pares.
+// Los demás van en filas: texto, y captura al costado si hay.
+const SHOWN_LARGE = 3;
+
 function renderProjects() {
   const container = document.getElementById('projectsContainer');
   container.innerHTML = '';
 
-  getData().projects.forEach(project => {
-    const hasImages = Array.isArray(project.images) && project.images.length > 0;
-    const hint = hasImages
-      ? `${t('project.viewGallery')}${project.images.length > 1 ? ` (${project.images.length})` : ''}`
-      : t('project.viewMore');
-
-    const card = el('article', 'project');
+  getData().projects.forEach((project, i) => {
+    const large = i < SHOWN_LARGE;
+    const picture = project.images.length > 0;
+    const label = `${t('project.gallery')}: ${project.name}`;
+    const card = el('article', `rv project ${large ? (i === 0 ? 'project-lead' : 'project-half') : `project-row${picture ? ' has-picture' : ''}`}`);
     card.innerHTML = `
-      <button type="button" class="project-media rv" aria-label="${esc(project.name)} - ${esc(hint)}">
-        ${hasImages ? `<img src="${project.images[0]}" alt="${esc(project.name)}" loading="lazy" onerror="this.style.display='none'">` : ''}
-        <span class="project-hint">${esc(hint)}</span>
-      </button>
-      <div class="project-body rv" style="--d:2">
-        <h3 class="project-name">${esc(project.name)}</h3>
-        <p>${esc(project.description)}</p>
-        <p class="project-role">${esc(project.role)}</p>
-        <ul class="chips">${project.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-      </div>
-    `;
-    card.querySelector('.project-media').addEventListener('click', () => openProjectModal(project));
+      ${picture ? `<button type="button" class="project-media" data-gallery aria-label="${esc(label)}">
+        <img src="${project.images[0]}" alt="" width="1440" height="900" ${i ? 'loading="lazy"' : ''}>
+      </button>` : ''}
+      <div class="project-body">
+        <h3 class="h3">${esc(project.name)}</h3>
+        <div>
+          <p>${esc(project.description)}</p>
+          ${project.points ? `<ul class="points">${project.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+          <p class="stack">${project.stack.map(esc).join(', ')}</p>
+          ${project.images.length ? `<button type="button" class="link" data-gallery aria-label="${esc(label)}">${esc(t('project.gallery'))}</button>` : ''}
+        </div>
+      </div>`;
+    card.querySelectorAll('[data-gallery]').forEach(b => b.addEventListener('click', () => openProjectModal(project)));
     container.appendChild(card);
   });
 }
 
-// Renderizar skills agrupadas por categoría
 function renderSkills() {
-  const container = document.getElementById('skillsContainer');
-  container.innerHTML = '';
-
-  const groups = new Map();
-  getData().skills.forEach(s => {
-    if (!groups.has(s.category)) groups.set(s.category, []);
-    groups.get(s.category).push(s.name);
-  });
-
-  let i = 0;
-  groups.forEach((names, category) => {
-    const g = el('div', 'skill-group');
-    g.style.setProperty('--d', i++ % 4);
-    g.innerHTML = `<h3>${esc(category)}</h3><ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
-    container.appendChild(g);
-  });
+  document.getElementById('skillsContainer').innerHTML = getData().skills.map(g => `
+    <div class="skill rv">
+      <h3>${esc(g.category)}</h3>
+      <p>${g.items.map(esc).join(', ')}</p>
+    </div>`).join('');
 }
 
-// Logo con fallback a inicial si el archivo no existe
-function logoMarkup(logo, name) {
-  return `<img src="${logo}" alt="${esc(name)}" onerror="this.replaceWith(document.createTextNode('${esc((name || '?').charAt(0))}'))">`;
-}
-
-// Renderizar educación
 function renderEducation() {
-  const container = document.getElementById('educationContainer');
-  container.innerHTML = '';
-
-  getData().education.forEach(edu => {
-    const item = el('div', 'edu-item');
-    item.innerHTML = `
-      <div class="edu-logo">${logoMarkup(edu.logo, edu.institution)}</div>
-      <div>
-        <h4>${esc(edu.degree)}</h4>
-        <p>${esc(edu.institution)} · ${esc(edu.date)}</p>
-      </div>
-    `;
-    container.appendChild(item);
-  });
+  document.getElementById('educationContainer').innerHTML = getData().education.map(edu => `
+    <li class="rv">
+      <h3>${esc(edu.degree)}</h3>
+      <p class="dim">${esc(edu.institution)}</p>
+      <p class="dim">${esc(edu.date)}</p>
+    </li>`).join('');
 }
 
-// Renderizar certificaciones
 function renderCertifications() {
-  const container = document.getElementById('certificationsContainer');
-  container.innerHTML = '';
-
-  getData().certifications.forEach(cert => {
-    const item = el('li');
-    item.innerHTML = `
-      <div>
-        <h4>${esc(cert.title)}</h4>
-        <p>${esc(cert.issuer)}</p>
-      </div>
-      <time>${esc(cert.date)}</time>
-    `;
-    container.appendChild(item);
-  });
+  document.getElementById('certificationsContainer').innerHTML = getData().certifications.map(cert => `
+    <li class="rv">
+      <h3>${esc(cert.title)}</h3>
+      <p class="dim">${esc(cert.issuer)}, ${esc(cert.date)}</p>
+      <a class="link" href="${cert.url}" target="_blank" rel="noopener" aria-label="${esc(t('cert.view'))}: ${esc(cert.title)}">${esc(t('cert.view'))}</a>
+    </li>`).join('');
 }
 
 // --- Modal de galería de proyectos ---
@@ -493,29 +427,6 @@ function setupThemeToggle() {
     const isDark = document.documentElement.classList.toggle('dark');
     try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
   });
-}
-
-// --- Efecto "decodificar" en el nombre del hero ---
-function scrambleText(node) {
-  const final = node.textContent;
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
-  const total = 22;
-  let frame = 0;
-  const timer = setInterval(() => {
-    node.textContent = final.split('').map((ch, i) => {
-      if (i < (frame / total) * final.length) return ch;
-      return chars[Math.floor(Math.random() * chars.length)];
-    }).join('');
-    if (++frame > total) {
-      clearInterval(timer);
-      node.textContent = final;
-    }
-  }, 38);
-}
-
-function setupScramble() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('[data-scramble]').forEach(scrambleText);
 }
 
 // Función para manejar el Asistente Virtual
